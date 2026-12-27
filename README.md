@@ -16,7 +16,8 @@ visitor ── HTTPS ──> Cloudflare ── tunnel ──> cloudflared ──
 |---|---|
 | `cloudflared.yaml` | Runs the connector as a non-root user with a read-only filesystem. It restarts after a minute without a connection. |
 | `beta-ingress.yaml` | Sends `beta.coawlin.dev` to the app and asks search engines not to list it. |
-| `kustomization.yaml` | Applies both with one command. |
+| `www-ingress.yaml` | Redirects `www.coawlin.dev` to `coawlin.dev`. |
+| `kustomization.yaml` | Applies everything with one command. |
 
 ## Set it up
 You need k3s with [ai-portfolio](https://github.com/coawlin/ai-portfolio#deploy-to-k3s) deployed, and a domain on Cloudflare.
@@ -38,6 +39,8 @@ You need k3s with [ai-portfolio](https://github.com/coawlin/ai-portfolio#deploy-
    ```
 
 4. On the tunnel's **Routes** tab, add a published application with your hostname and the service URL `http://traefik.kube-system.svc.cluster.local:80`. The site is public from this moment.
+
+A domain that already has a website can't be added while its old DNS record exists. Write the record down, delete it, and add the published application straight away. To go back, remove the published application and its DNS record, and add the old record again.
 
 To take it offline: `kubectl -n cloudflared scale deploy/cloudflared --replicas=0`
 
